@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-
+import Image from "next/image";
 import { Eye, EyeOff, LockKeyhole, Mail, UtensilsCrossed } from "lucide-react";
 
 import { useState } from "react";
@@ -94,8 +94,15 @@ export default function PaginaLogin() {
 
         <div className="relative">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500 text-white">
-              <UtensilsCrossed size={24} />
+            <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-sm">
+              <Image
+                src="/logo.jpeg"
+                alt="Logo de SmartTable"
+                fill
+                sizes="44px"
+                className="object-contain"
+                priority
+              />
             </div>
 
             <div>
@@ -123,10 +130,6 @@ export default function PaginaLogin() {
             sistema.
           </p>
         </div>
-
-        <p className="relative text-xs text-slate-500">
-          SmartTable · Prototipo 1
-        </p>
       </section>
 
       {/* ===============================================
@@ -252,29 +255,6 @@ export default function PaginaLogin() {
           </form>
 
           {/* Credenciales de demo */}
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-4">
-            <p className="text-xs font-semibold text-slate-700">
-              Acceso para demostración
-            </p>
-
-            <div className="mt-2 space-y-1 text-xs text-slate-500">
-              <p>
-                Correo:{" "}
-                <span className="font-medium text-slate-700">
-                  admin@smarttable.com
-                </span>
-              </p>
-
-              <p>
-                Contraseña:{" "}
-                <span className="font-medium text-slate-700">123456</span>
-              </p>
-            </div>
-          </div>
-
-          <p className="mt-6 text-center text-xs text-slate-400">
-            Prototipo 1 · SmartTable
-          </p>
         </div>
       </section>
     </main>

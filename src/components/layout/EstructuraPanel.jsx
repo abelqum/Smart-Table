@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { usePathname, useRouter } from "next/navigation";
-
+import Image from "next/image";
 import {
   Bell,
   ChevronDown,
@@ -338,10 +338,16 @@ export default function EstructuraPanel({ children }) {
         {/* Marca */}
 
         <div className="flex h-20 items-center gap-3 border-b border-slate-200 px-5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-sm">
-            <UtensilsCrossed size={22} />
+          <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-sm">
+            <Image
+              src="/logo.jpeg"
+              alt="Logo de SmartTable"
+              fill
+              sizes="44px"
+              className="object-contain"
+              priority
+            />
           </div>
-
           <div>
             <p className="text-lg font-bold tracking-tight text-slate-950">
               SmartTable
